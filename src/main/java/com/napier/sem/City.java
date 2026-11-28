@@ -23,7 +23,7 @@ public class City
     /**
      * District the city is in.
      */
-    private String district;
+    public String district;
 
     /**
      * Population of the city.
