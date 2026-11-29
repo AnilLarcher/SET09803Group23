@@ -57,7 +57,7 @@ public class App {
         //app.getCitiesbyPopulationinACountry("Antigua");
 
         //Method to display cities in the world by population in a district
-        //app.getCitiesbyPopulationinaDistrict("Cayo");
+        app.getCitiesbyPopulationinaDistrict("Zuid-Holland");
 
         //Method to display top N cities in the world by population
         app.getTopNCitiesbyPopulationinTheWorld(13);
@@ -624,6 +624,62 @@ public class App {
         System.out.print("\n");
         // Print heading
         System.out.println("Top N Cities Sorted by Population in A District:");
+        // Print a blank line after the heading
+        System.out.print("\n");
+
+        // Print header
+        System.out.println(String.format("%-15s %-30s %-15s %-30s", "Name", "Country", "District", "Population"));
+        // Print each city's details
+        for (City city : cityList) {
+            String country_string =
+                    String.format("%-15s %-30s %-15s %-30s",
+                            city.name, city.countryCode, city.district, city.population);
+            System.out.println(country_string);
+        }
+        return cityList;
+
+    }
+
+    //Method to display cities by population in a district
+    public ArrayList<City> getCitiesbyPopulationinaDistrict(String District) {
+        ArrayList<City> cityList = new ArrayList<>();
+        try {
+            //Input Validation
+            if (District == null) throw new Exception ("Fail! Invalid input for Query");
+
+            // Create an SQL statement
+            Statement stmt = con.createStatement();
+
+            // Create string for SQL statement
+            String strSelect =
+                    "SELECT city.Name, country.Name, city.District, city.Population "
+                            + "FROM world.city "
+                            + "JOIN world.country on city.CountryCode = country.Code "
+                            + "WHERE city.district = '" + District + "'"
+                            + "ORDER BY Population desc";
+
+
+            // Execute SQL statement
+            ResultSet rset = stmt.executeQuery(strSelect);
+            // Process the result set and add to the list
+            while (rset.next()) {
+                City city = new City();
+                city.name = rset.getString("city.name");
+                city.countryCode = rset.getString("country.name");
+                city.district = rset.getString("city.district");
+                city.population = rset.getInt("city.population");
+                cityList.add(city);
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println("Failed to get city details");
+            return null;
+        }
+
+        // Print a blank line before the heading
+        System.out.print("\n");
+        // Print heading
+        System.out.println("Cities Sorted by Population In A District:");
         // Print a blank line after the heading
         System.out.print("\n");
 
