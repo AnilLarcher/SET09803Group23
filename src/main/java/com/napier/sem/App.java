@@ -1543,10 +1543,10 @@ public class App {
             // Process the result set and add to the list
             while (rset.next()) {
                 City city = new City();
-                city.setName(rset.getString("city.name"));
-                city.setName(rset.getString("country.name"));
-                city.setDistrict(rset.getString("city.district"));
-                city.setPopulation(rset.getInt("city.population"));
+                city.name = rset.getString("city.name");
+                city.countryCode = rset.getString("country.name");
+                city.district = rset.getString("city.district");
+                city.population = rset.getInt("city.population");
                 cityList.add(city);
             }
         } catch (Exception e) {
@@ -1568,10 +1568,11 @@ public class App {
         for (City city : cityList) {
             String country_string =
                     String.format("%-15s %-30s %-15s %-30s",
-                            city.getName(), city.getName(), city.getDistrict(), city.getPopulation());
+                            city.name, city.countryCode, city.district, city.population);
             System.out.println(country_string);
         }
         return cityList;
+
 
     }
 
