@@ -13,22 +13,22 @@ public class City
     /**
      * City name.
      */
-    private String name;
+    public String name;
 
     /**
      * Code of the country the city is in.
      */
-    private String countryCode;
+    public String countryCode;
 
     /**
      * District the city is in.
      */
-    private String district;
+    public String district;
 
     /**
      * Population of the city.
      */
-    private int population;
+    public int population;
 
     /**
      * Create an empty city.
