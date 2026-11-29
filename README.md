@@ -31,7 +31,7 @@ Kanban: GitHub Projects
 | 7  | All the cities in the world organised by largest population to smallest.                              |     |            |
 | 8  | All the cities in a continent organised by largest population to smallest.                            |     |            |
 | 9  | All the cities in a region organised by largest population to smallest.                               |     |            |
-| 10 | All the cities in a country organised by largest population to smallest.                              |     |            |
+| 10 | All the cities in a country organised by largest population to smallest.                              |Yes     | ![Screenshot 10 cities sorted by pop in a country.png](Screenshots/Screenshot%2010%20cities%20sorted%20by%20pop%20in%20a%20country.png)           |
 | 11 | All the cities in a district organised by largest population to smallest.                             |Yes     | ![Screenshot 11 to n cities in a district.png](Screenshots/Screenshot%2011%20to%20n%20cities%20in%20a%20district.png)           |
 | 12 | The top N populated cities in the world where N is provided by the user.                              |Yes     | ![Screenshot 12 top n cities by pop in world.png](Screenshots/Screenshot%2012%20top%20n%20cities%20by%20pop%20in%20world.png)           |
 | 13 | The top N populated cities in a continent where N is provided by the user.                            |Yes     | ![Screenshot 13 to n cities pop in continent.png](Screenshots/Screenshot%2013%20to%20n%20cities%20pop%20in%20continent.png)           |
