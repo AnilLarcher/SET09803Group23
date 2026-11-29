@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: GitHub Community Support
-    url: https://github.com/orgs/community/discussions
-    about: Please ask and answer questions here.
-  - name: GitHub Security Bug Bounty
-    url: https://bounty.github.com/
-    about: Please report security vulnerabilities here.
+  - name: Project support
+    url: https://github.com/AnilLarcher/SET09803Group23/issues
+    about: Search existing issues or open a new issue for help.
+  - name: Contribution guidelines
+    url: https://github.com/AnilLarcher/SET09803Group23/blob/main/CONTRIBUTING.md
+    about: Read how to contribute to this project.
+  - name: Report a security vulnerability
+    url: https://github.com/AnilLarcher/SET09803Group23/security/advisories/new
+    about: Report vulnerabilities privately to the repository maintainers.
