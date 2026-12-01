@@ -1691,33 +1691,40 @@ public class App {
         return totalPopulation;
     }
 
-    //Method to display the total number of people who speak
+    /**
+     * Get the number of speakers of Chinese, English, Hindi, Spanish and Arabic,
+     * ordered from the most speakers to the fewest, with each language's share
+     * of the world population, and print the report (#62).
+     *
+     * Speakers in a country = country population * percentage of that country
+     * speaking the language / 100, summed over every country.
+     *
+     * @return the list of languages, or null if the query failed
+     */
     public ArrayList<Language> getLanguageSpeakers() {
-
-        ArrayList<Language> LanguageList = new ArrayList<>();
+        ArrayList<Language> languageList = new ArrayList<>();
         try {
             // Create an SQL statement
             Statement stmt = con.createStatement();
             // Create string for SQL statement
             String strSelect =
-                    "SELECT q.Language, q.TotalSpeakers, " +
-                            "(q.TotalSpeakers / (SELECT SUM(c.Population) FROM country c)) * 100 AS WorldPercent " +
-                            "FROM (SELECT cl.Language, SUM(c.Population) AS TotalSpeakers " +
-                            "FROM countrylanguage cl INNER JOIN country c ON cl.CountryCode = c.Code " +
-                            "WHERE cl.Language IN ('Chinese', 'English', 'Hindi', 'Spanish', 'Arabic') " +
-                            "GROUP BY cl.Language) AS q " +
-                            "ORDER BY WorldPercent DESC;";
-
+                    "SELECT q.Language, q.TotalSpeakers, "
+                            + "(q.TotalSpeakers / (SELECT SUM(Population) FROM country)) * 100 AS WorldPercent "
+                            + "FROM (SELECT cl.Language, ROUND(SUM(c.Population * cl.Percentage / 100)) AS TotalSpeakers "
+                            + "FROM countrylanguage cl INNER JOIN country c ON cl.CountryCode = c.Code "
+                            + "WHERE cl.Language IN ('Chinese', 'English', 'Hindi', 'Spanish', 'Arabic') "
+                            + "GROUP BY cl.Language) AS q "
+                            + "ORDER BY q.TotalSpeakers DESC";
 
             // Execute SQL statement
             ResultSet rset = stmt.executeQuery(strSelect);
             // Process the result set and add to the list
             while (rset.next()) {
                 Language language = new Language();
-                language.language = rset.getString("Language");
-                language.totalSpeakers = rset.getLong("TotalSpeakers");
-                language.percentage = rset.getLong("WorldPercent");
-                LanguageList.add(language);
+                language.setLanguage(rset.getString("Language"));
+                language.setTotalSpeakers(rset.getLong("TotalSpeakers"));
+                language.setPercentage(rset.getDouble("WorldPercent"));
+                languageList.add(language);
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -1725,25 +1732,44 @@ public class App {
             return null;
         }
 
-        // Print a blank line before the heading
-        System.out.print("\n");
+        printLanguageSpeakers(languageList);
+        return languageList;
+    }
+
+    /**
+     * Print the language speakers report.
+     *
+     * @param languages the languages to print, in the order to print them
+     */
+    public void printLanguageSpeakers(ArrayList<Language> languages) {
+        if (languages == null) {
+            System.out.println("No languages to print");
+            return;
+        }
+
         // Print heading
-        System.out.println("Total Number Of Speakers Per Language:");
-        // Print a blank line after the heading
-        System.out.print("\n");
+        System.out.println("\nNumber Of Speakers Per Language (Most To Fewest):\n");
 
         // Print header
-        System.out.println(String.format("%-45s %-30s %-15s", "Language", "Total Speakers", "World Percentage of Speakers"));
-        // Print each city's details
-        for (Language language : LanguageList) {
-            String country_string =
-                    String.format("%-45s %-30s %-15s",
-                            language.language, language.totalSpeakers, language.percentage + "%");
-            System.out.println(country_string);
+        System.out.println(String.format("%-15s %20s %25s", "Language", "Total Speakers", "% Of World Population"));
+        // Print each language's details, skipping any null entries
+        for (Language language : languages) {
+            if (language == null) {
+                continue;
+            }
+            System.out.println(formatLanguageSpeakers(language));
         }
-        return LanguageList;
+    }
 
-
+    /**
+     * Format one row of the language speakers report.
+     *
+     * @param language the language to format
+     * @return the formatted row, e.g. "Chinese  1,191,843,539  19.61%"
+     */
+    public String formatLanguageSpeakers(Language language) {
+        return String.format(java.util.Locale.UK, "%-15s %,20d %24.2f%%",
+                language.getLanguage(), language.getTotalSpeakers(), language.getPercentage());
     }
 
 
